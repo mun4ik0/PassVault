@@ -1,0 +1,44 @@
+{
+  "ru": {
+    "common": {
+      "error": "Ошибка",
+      "entry_for_search_placeholder_text": "Введите для поиска...",
+      "username": "Имя пользователя",
+      "password": "Пароль",
+      "delete": "Удалить",
+      "incomplete_input": "Введите все данные",
+      "warning": "Предупреждение",
+      "generate": "Сгенерировать",
+      "cancel": "Отмена"
+    },
+    "LoginDialog": {
+      "entry_login_placeholder_text": "Введите логин...",
+      "entry_password_placeholder_text": "Введите пароль...",
+      "too_many_incorrect_attempts_text": "Слишком много неверных попыток",
+      "verify_btn_text": "Войти",
+      "incorrect_input_text": "Неверный пароль",
+      "minimal_len_error_text": "Длина пароля и логина должна быть не менее 8 символов"
+    }
+  },
+  "en": {
+    "common": {
+      "error": "Error",
+      "entry_for_search_placeholder_text": "Type to search...",
+      "username": "Username",
+      "password": "Password",
+      "delete": "Delete",
+      "incomplete_input": "Please fill in all fields",
+      "warning": "Warning",
+      "generate": "Generate",
+      "cancel": "Cancel"
+    },
+    "LoginDialog": {
+      "entry_login_placeholder_text": "Enter username...",
+      "entry_password_placeholder_text": "Enter password...",
+      "too_many_incorrect_attempts_text": "Too many failed attempts",
+      "verify_btn_text": "Log in",
+      "incorrect_input_text": "Incorrect password",
+      "minimal_len_error_text": "Username and password must be at least 8 characters long"
+    }
+  }
+}

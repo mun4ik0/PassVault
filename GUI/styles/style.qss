@@ -1,0 +1,83 @@
+QDialog#LoginDialog {
+    background-color: #232323;
+    color: beige;
+}
+
+QLabel {
+    color: beige;
+    font-size: 18px;
+}
+
+QLineEdit {
+    background-color: #232323;
+    color: beige;
+    border: 1px solid #575252;
+    border-radius: 8px;
+    padding: 4px 8px;
+    min-height: 24px;
+    max-width: 380px;
+    font-size: 18px;
+}
+
+QLineEdit:focus {
+    border: 1px solid beige;
+}
+
+QFrame#ActionInputField {
+    background-color: #232323;
+    border: 1px solid #575252;
+    border-radius: 8px;
+    max-width: 380px;
+}
+
+QFrame#ActionInputField[focused="true"] {
+    border: 1px solid beige;
+}
+
+QFrame#ActionInputField QLineEdit,
+QFrame#ActionInputField QLineEdit:focus {
+    background: transparent;
+    border: none;
+    padding: 0px;
+    min-height: 24px;
+    color: beige;
+    font-size: 18px;
+}
+
+QPushButton {
+    background-color: #383838;
+    color: beige;
+    border: 1px solid #575252;
+    border-radius: 12px;
+    padding: 4px 12px;
+    max-width: 380px;
+    font-size: 18px;
+}
+
+QPushButton:hover {
+    background-color: #4F4D4D;
+}
+
+QPushButton#SendButton {
+    min-height: 36px;
+    padding: 0 20px;
+}
+
+QPushButton#EntryModeBtn {
+    background: transparent;
+    border: none;
+    padding: 0px;
+    border-radius: 15px;
+}
+
+QPushButton#EntryModeBtn:hover {
+    background-color: #4F4D4D;
+}
+
+QMessageBox {
+    background-color: #232323;
+}
+
+QMessageBox QLabel {
+    color: beige;
+}
