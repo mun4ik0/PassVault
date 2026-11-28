@@ -1,6 +1,20 @@
-QDialog#LoginDialog {
+QDialog#LoginDialog,
+QMainWindow,
+QStackedWidget,
+QWidget#DBMenu,
+QScrollArea {
     background-color: #232323;
     color: beige;
+}
+
+QScrollArea > QWidget > QWidget {
+    background-color: transparent;
+}
+
+QWidget#LogWidget {
+    background-color: #2B2B2B;
+    border: 1px solid #575252;
+    border-radius: 10px;
 }
 
 QLabel {
@@ -63,6 +77,18 @@ QPushButton#SendButton {
     padding: 0 20px;
 }
 
+QPushButton#NavBtn {
+    min-width: 20px;
+    max-width: 45px;
+    min-height: 32px;
+}
+
+QPushButton#AddBtn {
+    width: 25px;
+    height: 25px;
+    border-radius: 12px;
+}
+
 QPushButton#EntryModeBtn {
     background: transparent;
     border: none;
@@ -80,4 +106,32 @@ QMessageBox {
 
 QMessageBox QLabel {
     color: beige;
+}
+
+QScrollBar:vertical {
+    border: none;
+    background: transparent;
+    width: 8px;
+    margin: 4px 2px 4px 0px;
+}
+
+QScrollBar::handle:vertical {
+    background: #383838;
+    min-height: 25px;
+    border-radius: 4px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: #4F4D4D;
+}
+
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical {
+    height: 0px;
+    background: none;
+}
+
+QScrollBar::add-page:vertical,
+QScrollBar::sub-page:vertical {
+    background: none;
 }

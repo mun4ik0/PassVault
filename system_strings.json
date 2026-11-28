@@ -3,12 +3,7 @@
     "common": {
       "error": "Ошибка",
       "entry_for_search_placeholder_text": "Введите для поиска...",
-      "username": "Имя пользователя",
-      "password": "Пароль",
-      "delete": "Удалить",
-      "incomplete_input": "Введите все данные",
       "warning": "Предупреждение",
-      "generate": "Сгенерировать",
       "cancel": "Отмена"
     },
     "LoginDialog": {
@@ -24,12 +19,7 @@
     "common": {
       "error": "Error",
       "entry_for_search_placeholder_text": "Type to search...",
-      "username": "Username",
-      "password": "Password",
-      "delete": "Delete",
-      "incomplete_input": "Please fill in all fields",
       "warning": "Warning",
-      "generate": "Generate",
       "cancel": "Cancel"
     },
     "LoginDialog": {

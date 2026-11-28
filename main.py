@@ -2,6 +2,7 @@ import sys          #argv for Qt and exit codes
 from pathlib import Path          #Object-style file paths
 from vault import Vault          #Core class: register, login, keys
 from GUI.LoginDialog import LoginDialog          #Login window
+from GUI.MainWindow import MainWindow          #Main window
 from GUI.HandCursorFilter import cursor_filter
 from PySide6.QtWidgets import (
     QApplication,          #App object and event loop
@@ -18,18 +19,16 @@ from exceptions import (
 )
 
 LOCALES_PATH : Path = Path(__file__).parent / "system_strings.json"
-STYLESHEET_PATH : Path = Path(__file__).parent / "GUI" / "styles" / "style.qss"
+STYLESHEET_PATH : Path = Path(__file__).parent / "GUI" / "styles" / "Style.qss"
 VAULTS_DIR : Path = Path(__file__).parent / "vaults"
 __vaults : dict[str, Vault] = {}
 vault : Vault | None = None
-
 
 def __get_vault(login: str) -> Vault:
     key = hash_name(login)
     if key not in __vaults:
         __vaults[key] = Vault(VAULTS_DIR / key)
     return __vaults[key]
-
 
 def login_with_data(
         dialog: LoginDialog,
@@ -61,7 +60,6 @@ def login_with_data(
     vault = candidate
     dialog.accept()
 
-
 def main() -> None:
     if not loc.load_locale(LOCALES_PATH):
         sys.exit(-1)
@@ -81,8 +79,16 @@ def main() -> None:
     if loginDialog.exec() != QDialog.DialogCode.Accepted or vault is None:
         sys.exit(-1)
 
-    sys.exit(0)
+    try:
+        vault.get_database()
+        vault.get_logs()
+    except WrongPasswordError:
+        pass
 
+    gui = MainWindow(vault)
+    gui.show()
+
+    sys.exit(app.exec())
 
 if __name__ == "__main__":
     main()
