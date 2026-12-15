@@ -17,9 +17,19 @@ QWidget#LogWidget {
     border-radius: 10px;
 }
 
+QWidget#CardWidget {
+    background-color: #2B2B2B;
+    border: 1px solid #575252;
+    border-radius: 20px;
+}
+
 QLabel {
     color: beige;
     font-size: 18px;
+}
+
+QLabel#CardTitle {
+    font-size: 28px;
 }
 
 QLineEdit {
@@ -89,14 +99,49 @@ QPushButton#AddBtn {
     border-radius: 12px;
 }
 
-QPushButton#EntryModeBtn {
+QPushButton#EntryModeBtn,
+QPushButton#CopyBtn {
     background: transparent;
     border: none;
     padding: 0px;
     border-radius: 15px;
 }
 
-QPushButton#EntryModeBtn:hover {
+QPushButton#EntryModeBtn:hover,
+QPushButton#CopyBtn:hover {
+    background-color: #4F4D4D;
+}
+
+QPushButton#DangerButton {
+    background-color: #27272a;
+    color: #f87171;
+    border: 1px solid #52525b;
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-weight: 500;
+}
+
+QPushButton#DangerButton:hover {
+    background-color: #dc2626;
+    color: #ffffff;
+    border: 1px solid #dc2626;
+}
+
+QPushButton#DangerButton:pressed {
+    background-color: #b91c1c;
+    border: 1px solid #b91c1c;
+}
+
+QFrame#Tile {
+    min-height: 35px;
+    min-width: 60px;
+    background-color: #383838;
+    margin-top: 20px;
+    border: 1px solid #575252;
+    border-radius: 17px;
+}
+
+QFrame#Tile:hover {
     background-color: #4F4D4D;
 }
 

@@ -4,20 +4,24 @@ from PySide6.QtWidgets import (
     QStackedWidget,
     QHBoxLayout,
     QVBoxLayout,
-    QWidget,
+    QWidget
 )
-from PySide6.QtCore import QSize
+from PySide6.QtCore import Signal, QSize
 from PySide6.QtGui import QIcon
 import qtawesome as qta
 
 from GUI.DatabaseMenu import DatabaseMenu
 from GUI.LogMenu import LogMenu
+from GUI.AddRecordMenu import AddRecordMenu
+from GUI.CardMenu import CardMenu
 from vault import Vault
 
 icon_color : str = "#e0e0e0"
 icon_size : int = 35
 
 class MainWindow(QMainWindow):
+    add_data_requested = Signal(str, str, str)
+    delete_data_requested = Signal(str, str)
     def __init__(self, vault: Vault):
         super().__init__()
         self.setWindowTitle("MainWindow")
@@ -59,10 +63,59 @@ class MainWindow(QMainWindow):
             top_layout.addWidget(new_btn)
 
         top_layout.addStretch()
+
+        self.stacks["DatabaseMenu"].card_selected.connect(self.show_card_details)
+        self.stacks["DatabaseMenu"].to_call_recording_menu.connect(self.show_add_record_menu)
         self.stack.setCurrentIndex(0)
 
         main_layout.addLayout(top_layout)
         main_layout.addWidget(self.stack)
 
+    def _clear_dynamic_widgets(self) -> None:
+        for i in reversed(range(self.stack.count())):
+            w = self.stack.widget(i)
+            if isinstance(w, (CardMenu, AddRecordMenu)):
+                self.stack.removeWidget(w)
+                w.deleteLater()
+
     def set_menu(self, widget : QWidget) -> None:
+        self._clear_dynamic_widgets()
         self.stack.setCurrentWidget(widget)
+
+    def show_card_details(
+                          self,
+                          title: str,
+                          username: str,
+                          password: str
+                          ) -> None:
+        self._clear_dynamic_widgets()
+        card_details = CardMenu(title, username, password)
+        card_details.to_call_deleting.connect(self._on_delete)
+        self.stack.addWidget(card_details)
+        self.stack.setCurrentWidget(card_details)
+
+    def show_add_record_menu(self) -> None:
+        self._clear_dynamic_widgets()
+        addRecordMenu = AddRecordMenu()
+        addRecordMenu.add_data_requested.connect(self._on_record_added)
+        self.stack.addWidget(addRecordMenu)
+        self.stack.setCurrentWidget(addRecordMenu)
+
+    def _on_record_added(
+                         self,
+                         title: str,
+                         username: str,
+                         password: str
+                         ) -> None:
+        self.add_data_requested.emit(title, username, password)
+        self.stacks["DatabaseMenu"].update_content()
+        self.set_menu(self.stacks["DatabaseMenu"])
+
+    def _on_delete(
+                self,
+                title: str,
+                username: str
+                ) -> None:
+        self.delete_data_requested.emit(title, username)
+        self.stacks["DatabaseMenu"].update_content()
+        self.set_menu(self.stacks["DatabaseMenu"])

@@ -4,7 +4,11 @@
       "error": "Ошибка",
       "entry_for_search_placeholder_text": "Введите для поиска...",
       "warning": "Предупреждение",
-      "cancel": "Отмена"
+      "cancel": "Отмена",
+      "incomplete_input": "Заполните все поля",
+      "username": "Логин",
+      "password": "Пароль",
+      "delete": "Удалить"
     },
     "LoginDialog": {
       "entry_login_placeholder_text": "Введите логин...",
@@ -13,6 +17,12 @@
       "verify_btn_text": "Войти",
       "incorrect_input_text": "Неверный пароль",
       "minimal_len_error_text": "Длина пароля и логина должна быть не менее 8 символов"
+    },
+    "AddRecordMenu": {
+      "add_title_placeholder_text": "Введите заголовок...",
+      "add_username_placeholder_text": "Логин или email...",
+      "add_password_placeholder_text": "Пароль...",
+      "submit_btn_text": "Сохранить"
     }
   },
   "en": {
@@ -20,7 +30,11 @@
       "error": "Error",
       "entry_for_search_placeholder_text": "Type to search...",
       "warning": "Warning",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "incomplete_input": "Please fill in all fields",
+      "username": "Username",
+      "password": "Password",
+      "delete": "Delete"
     },
     "LoginDialog": {
       "entry_login_placeholder_text": "Enter username...",
@@ -29,6 +43,12 @@
       "verify_btn_text": "Log in",
       "incorrect_input_text": "Incorrect password",
       "minimal_len_error_text": "Username and password must be at least 8 characters long"
+    },
+    "AddRecordMenu": {
+      "add_title_placeholder_text": "Enter title...",
+      "add_username_placeholder_text": "Username or email...",
+      "add_password_placeholder_text": "Password...",
+      "submit_btn_text": "Save"
     }
   }
 }
