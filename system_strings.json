@@ -8,7 +8,8 @@
       "incomplete_input": "Заполните все поля",
       "username": "Логин",
       "password": "Пароль",
-      "delete": "Удалить"
+      "delete": "Удалить",
+      "generate": "Сгенерировать"
     },
     "LoginDialog": {
       "entry_login_placeholder_text": "Введите логин...",
@@ -23,6 +24,16 @@
       "add_username_placeholder_text": "Логин или email...",
       "add_password_placeholder_text": "Пароль...",
       "submit_btn_text": "Сохранить"
+    },
+    "GenerateMenu": {
+      "length": "Длина",
+      "uppercase": "Заглавные буквы (A-Z)",
+      "lowercase": "Строчные буквы (a-z)",
+      "integers": "Цифры (0-9)",
+      "special_symbols": "Спецсимволы",
+      "use": "Использовать",
+      "empty_generated_field": "Сначала сгенерируйте пароль",
+      "no_generation_parameters_selected": "Выберите хотя бы один параметр генерации"
     }
   },
   "en": {
@@ -34,7 +45,8 @@
       "incomplete_input": "Please fill in all fields",
       "username": "Username",
       "password": "Password",
-      "delete": "Delete"
+      "delete": "Delete",
+      "generate": "Generate"
     },
     "LoginDialog": {
       "entry_login_placeholder_text": "Enter username...",
@@ -49,6 +61,16 @@
       "add_username_placeholder_text": "Username or email...",
       "add_password_placeholder_text": "Password...",
       "submit_btn_text": "Save"
+    },
+    "GenerateMenu": {
+      "length": "Length",
+      "uppercase": "Uppercase letters (A-Z)",
+      "lowercase": "Lowercase letters (a-z)",
+      "integers": "Digits (0-9)",
+      "special_symbols": "Special symbols",
+      "use": "Use",
+      "empty_generated_field": "Generate a password first",
+      "no_generation_parameters_selected": "Select at least one generation parameter"
     }
   }
 }

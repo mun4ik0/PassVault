@@ -1,11 +1,12 @@
 import shutil
 from pathlib import Path
 import os
-from exceptions import (BytesError,
+from exceptions import (
                         FailedWriteBytes,
                         NonExistentDirError,
                         FailedReplaceFileError,
-                        FailedCopyFileError)
+                        FailedCopyFileError
+)
 from encrypt import hash_name
 class Storage:
     def __init__(self, working_dir_path: Path):

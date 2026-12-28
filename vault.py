@@ -10,7 +10,8 @@ from exceptions import (FailedWriteBytes,
                         UserExistsError,
                         UserNotFoundError,
                         WrongPasswordError,
-                        TooManyAttemptsError)
+                        TooManyAttemptsError,
+                        FailedDeletePrivateData)
 
 _SALT_SIZE : int = 16
 _CHECK_PHRASE : str = "PassVault-check-v1"         #len = 18
@@ -26,7 +27,7 @@ class Vault:
         self.working_dir_name : str = working_dir_path.stem
         self.storage : Storage = Storage(working_dir_path)
         self.db : Database = Database()
-        self.logger : Logger | None = None
+        self.logger : EventLogger | None = None
         self.encryptor : Encryptor | None = None
 
 
@@ -66,9 +67,9 @@ class Vault:
 
         salt = data[:_SALT_SIZE]
         token = data[_SALT_SIZE:]
-        encryptor = Encryptor(derive_key(password, salt))
+        __encryptor = Encryptor(derive_key(password, salt))
         try:
-            ok = encryptor.decrypt(token) == _CHECK_PHRASE
+            ok = __encryptor.decrypt(token) == _CHECK_PHRASE
         except WrongPasswordError:
             ok = False
         if not ok:
@@ -77,15 +78,15 @@ class Vault:
                 try:
                     self.storage.delete_private_data()
                 except OSError as e:
-                    self.logger.log(self.encryptor.encrypt(f"Failed to remove private_data:\t{e}").decode("utf-8"))
-                    return
-                self.logger.log(self.encryptor.encrypt("For security reasons, the database has been removed").decode("utf-8"))
+                    self.logger.log(__encryptor.encrypt(f"Failed to remove private data:\t{e}").decode("utf-8"))
+                    raise FailedDeletePrivateData("Failed to remove private data")
+                self.logger.log(__encryptor.encrypt("For security reasons, the database has been removed").decode("utf-8"))
                 raise TooManyAttemptsError("Too many attempts")
             raise WrongPasswordError("Wrong password")
 
         self._ATTEMPTS = 0
-        encryptor.salt = salt
-        self.encryptor = encryptor
+        __encryptor.salt = salt
+        self.encryptor = __encryptor
         self.logger.log(self.encryptor.encrypt("Successfully log in").decode("utf-8"))
 
     def load_logger(self) -> None:

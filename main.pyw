@@ -19,7 +19,7 @@ from exceptions import (
     NonExistentEntry
 )
 LOCALES_PATH : Path = Path(__file__).parent / "system_strings.json"
-STYLESHEET_PATH : Path = Path(__file__).parent / "GUI" / "styles" / "Style.qss"
+STYLESHEET_PATH : Path = Path(__file__).parent / "GUI" / "styles" / "style.qss"
 VAULTS_DIR : Path = Path(__file__).parent / "vaults"
 __vaults : dict[str, Vault] = {}
 vault : Vault | None = None
@@ -103,7 +103,7 @@ def main() -> None:
         vault.get_database()
         vault.get_logs()
 
-    except WrongPasswordError:
+    except OSError:
         pass
 
 

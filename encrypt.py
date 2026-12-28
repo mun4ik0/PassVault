@@ -1,5 +1,5 @@
 from argon2 import PasswordHasher
-from argon2.exceptions import InvalidHashError, VerificationError, HashingError
+from argon2.exceptions import HashingError
 from argon2.low_level import hash_secret_raw, Type
 import base64
 from cryptography.fernet import Fernet, InvalidToken
@@ -9,7 +9,7 @@ class Encryptor:
     def __init__(self, key : bytes):
         try:
             self._fernet = Fernet(key)
-        except InvalidKeyError:
+        except ValueError:
             raise InvalidKeyError("Invalid key")
         self.salt = None
 

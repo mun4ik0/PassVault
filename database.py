@@ -36,7 +36,7 @@ class Database:
     ) -> dict[str,dict[str,str]]:
         query = user_input
         if not query:
-            raise NonExistenEntry("This entry does not exists")
+            raise NonExistentEntry("This entry does not exists")
         result : dict[str,dict[str,str]] = {}
         for title, data in self.database.items():
             for username_key, password_val in data.items():
@@ -60,7 +60,7 @@ class Database:
             else:
                 raise NonExistentEntry("This entry does not exist")
         else:
-            raise NonExistenttEntry("This entry does not exist")
+            raise NonExistentEntry("This entry does not exist")
 
 
     def exists(

@@ -132,6 +132,8 @@ QPushButton#DangerButton:pressed {
     border: 1px solid #b91c1c;
 }
 
+
+
 QFrame#Tile {
     min-height: 35px;
     min-width: 60px;
@@ -179,4 +181,47 @@ QScrollBar::sub-line:vertical {
 QScrollBar::add-page:vertical,
 QScrollBar::sub-page:vertical {
     background: none;
+}
+QCheckBox#GenerateParam {
+    color: #E4E4E7;
+    spacing: 8px;
+}
+
+QCheckBox#GenerateParam::indicator {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    border: 1px solid #3F3F46;
+    background-color: #27272A;
+}
+
+QCheckBox#GenerateParam::indicator:hover {
+    border-color: #71717A;
+}
+
+QCheckBox#GenerateParam::indicator:checked {
+    background-color: #3B82F6;
+    border-color: #3B82F6;
+}
+
+QSlider::groove:horizontal {
+    height: 6px;
+    background-color: #3F3F46;
+    border-radius: 3px;
+}
+
+
+QSlider::sub-page:horizontal {
+    background-color: #3B82F6;
+    border-radius: 3px;
+}
+
+
+QSlider#GenerateLenSlider::handle:horizontal{
+    background-color: #E4E4E7;
+    border: 2px solid #3B82F6;
+    width: 14px;
+    height: 14px;
+    margin: -5px 0;
+    border-radius: 8px;
 }

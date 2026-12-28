@@ -25,7 +25,6 @@ class Localizator:
                 detected = _lang.replace("-", "_").split("_")[0][:2].lower()
                 if detected in self._all_locales:
                     lang_code = detected
-
         self._locale = self._all_locales.get(lang_code, {})
         self._common_locale = self._locale.get("common", {})
 

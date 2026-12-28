@@ -13,6 +13,7 @@ class LoginDialog(QDialog):
     registration_requested = Signal(str,str)
     def __init__(self):
         super().__init__()
+        self.setWindowTitle("Login")
         self.strings : dict[str,str] = loc.getitem("LoginDialog")
         self.setObjectName("LoginDialog")
         self.resize(300,250)
@@ -67,14 +68,14 @@ class LoginDialog(QDialog):
         if not password or not login:
             QMessageBox.warning(
                 self,
-                loc.common["error"],
+                loc.common("error"),
                 self.strings["incomplete_input"]
             )
             return
         elif len(password) < 8 or len(login) < 8:
             QMessageBox.warning(
                 self,
-                loc.common["error"],
+                loc.common("error"),
                 self.strings["minimal_len_error_text"]
             )
             return

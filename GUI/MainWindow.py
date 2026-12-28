@@ -14,17 +14,20 @@ from GUI.DatabaseMenu import DatabaseMenu
 from GUI.LogMenu import LogMenu
 from GUI.AddRecordMenu import AddRecordMenu
 from GUI.CardMenu import CardMenu
+from GUI.GenerateMenu import GenerateMenu
 from vault import Vault
 
 icon_color : str = "#e0e0e0"
 icon_size : int = 35
 
+
 class MainWindow(QMainWindow):
     add_data_requested = Signal(str, str, str)
     delete_data_requested = Signal(str, str)
+
     def __init__(self, vault: Vault):
         super().__init__()
-        self.setWindowTitle("MainWindow")
+        self.setWindowTitle("PassVault")
         self.resize(550, 600)
         self.vault = vault
         self.stacks : dict[str, QWidget] = {}
@@ -74,7 +77,7 @@ class MainWindow(QMainWindow):
     def _clear_dynamic_widgets(self) -> None:
         for i in reversed(range(self.stack.count())):
             w = self.stack.widget(i)
-            if isinstance(w, (CardMenu, AddRecordMenu)):
+            if isinstance(w, (CardMenu, AddRecordMenu, GenerateMenu)):
                 self.stack.removeWidget(w)
                 w.deleteLater()
 
@@ -83,11 +86,11 @@ class MainWindow(QMainWindow):
         self.stack.setCurrentWidget(widget)
 
     def show_card_details(
-                          self,
-                          title: str,
-                          username: str,
-                          password: str
-                          ) -> None:
+        self,
+        title : str,
+        username : str,
+        password : str
+    ) -> None:
         self._clear_dynamic_widgets()
         card_details = CardMenu(title, username, password)
         card_details.to_call_deleting.connect(self._on_delete)
@@ -96,26 +99,52 @@ class MainWindow(QMainWindow):
 
     def show_add_record_menu(self) -> None:
         self._clear_dynamic_widgets()
-        addRecordMenu = AddRecordMenu()
-        addRecordMenu.add_data_requested.connect(self._on_record_added)
-        self.stack.addWidget(addRecordMenu)
-        self.stack.setCurrentWidget(addRecordMenu)
+        add_record_menu = AddRecordMenu()
+        add_record_menu.add_data_requested.connect(self._on_record_added)
+        add_record_menu.to_call_generate_menu.connect(
+            lambda: self.show_generate_menu(add_record_menu)
+        )
+        self.stack.addWidget(add_record_menu)
+        self.stack.setCurrentWidget(add_record_menu)
+
+    def show_generate_menu(self, add_record_menu: AddRecordMenu) -> None:
+        generate_menu = GenerateMenu()
+        generate_menu.use_generated_password.connect(
+            lambda pwd: self._close_generate_menu(add_record_menu, generate_menu, pwd)
+        )
+        generate_menu.cancel_btn.clicked.connect(
+            lambda: self._close_generate_menu(add_record_menu, generate_menu)
+        )
+        self.stack.addWidget(generate_menu)
+        self.stack.setCurrentWidget(generate_menu)
+
+    def _close_generate_menu(
+        self,
+        add_record_menu : AddRecordMenu,
+        generate_menu : GenerateMenu,
+        password : str | None = None
+    ) -> None:
+        if password is not None:
+            add_record_menu.passwordField.setText(password)
+        self.stack.removeWidget(generate_menu)
+        generate_menu.deleteLater()
+        self.stack.setCurrentWidget(add_record_menu)
 
     def _on_record_added(
-                         self,
-                         title: str,
-                         username: str,
-                         password: str
-                         ) -> None:
+        self,
+        title : str,
+        username : str,
+        password : str
+    ) -> None:
         self.add_data_requested.emit(title, username, password)
         self.stacks["DatabaseMenu"].update_content()
         self.set_menu(self.stacks["DatabaseMenu"])
 
     def _on_delete(
-                self,
-                title: str,
-                username: str
-                ) -> None:
+        self,
+        title : str,
+        username : str
+    ) -> None:
         self.delete_data_requested.emit(title, username)
         self.stacks["DatabaseMenu"].update_content()
         self.set_menu(self.stacks["DatabaseMenu"])

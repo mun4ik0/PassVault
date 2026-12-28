@@ -36,3 +36,6 @@ class UserExistsError(Exception):
 
 class TooManyAttemptsError(Exception):
     pass
+
+class FailedDeletePrivateData(Exception):
+    pass

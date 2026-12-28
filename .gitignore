@@ -4,11 +4,6 @@ __pycache__/
 vaults/
 
 test.py
-README.md
 *.log
-*.txt
-*.png
-*.jpg
-*.jpeg
 *.data
 *.bin
