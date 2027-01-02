@@ -16,7 +16,12 @@ from exceptions import (
     UserNotFoundError,          #No such user
     WrongPasswordError,          #Wrong password
     TooManyAttemptsError,          #Attempt limit reached
-    NonExistentEntry
+    NonExistentEntry,
+    FailedDeletePrivateData,
+    AlreadyInDb,
+    UserExistsError,
+    TooShortInput,
+    FailedWriteBytes
 )
 LOCALES_PATH : Path = Path(__file__).parent / "system_strings.json"
 STYLESHEET_PATH : Path = Path(__file__).parent / "GUI" / "styles" / "style.qss"
@@ -25,6 +30,8 @@ __vaults : dict[str, Vault] = {}
 vault : Vault | None = None
 
 def __get_vault(login: str) -> Vault:
+    if len(login) < 8:
+        raise TooShortInput
     key = hash_name(login)
     if key not in __vaults: 
         __vaults[key] = Vault(VAULTS_DIR / key)
@@ -35,27 +42,60 @@ def login_with_data(
         login : str,
         password : str
         ) -> None:
+    if len(password) < 8:
+        raise TooShortInput
     global vault
     login = login.strip().casefold()
     candidate = __get_vault(login)
-    candidate.storage.make_working_dir()
-    candidate.load_logger()
-    try:
-        candidate.login(password)
-    except UserNotFoundError:
-        candidate.register(password)
-    except WrongPasswordError:
-        QMessageBox.critical(dialog,
-                             loc.common("error"),
-                             dialog.strings["incorrect_input_text"]
-                             )
-        return
-    except TooManyAttemptsError:
-        QMessageBox.critical(dialog,
-                             loc.common("error"),
-                             dialog.strings["too_many_incorrect_attempts_text"]
-                             )
-        return
+    if dialog.is_user_logining:
+        if candidate.logger is None:
+            candidate.load_logger()
+
+        try:
+            candidate.login(password)
+        except UserNotFoundError:
+            QMessageBox.warning(
+                dialog,
+                loc.common("error"),
+                loc.common("user_is_not_found")
+            )
+            return
+        except WrongPasswordError:
+            QMessageBox.critical(dialog,
+                                 loc.common("error"),
+                                 dialog.strings["incorrect_input_text"]
+                                 )
+            return
+        except TooManyAttemptsError:
+            QMessageBox.critical(dialog,
+                                 loc.common("error"),
+                                 dialog.strings["too_many_incorrect_attempts_text"]
+                                 )
+            return
+        except FailedDeletePrivateData as e:
+            QMessageBox.critical(
+                dialog,
+                loc.common("error"),
+                e
+            )
+            return
+    else:
+        try:
+            candidate.register(password)
+        except UserExistsError:
+            QMessageBox.warning(
+                dialog,
+                loc.common("warning"),
+                dialog.strings["user_is_already_exists"]
+            )
+            return
+        except FailedWriteBytes as e:
+            QMessageBox.critical(
+                dialog,
+                loc.common("error"),
+                f"{loc.common("failed_write_bytes")}, {e}"
+            )
+            return
 
     vault = candidate
     dialog.accept()
@@ -66,7 +106,10 @@ def __recording(
         username : str,
         password : str
         ) -> None:
-    vault.db.add_data(title, username, password)
+    try:
+        vault.db.add_data(title, username, password)
+    except AlreadyInDb:
+        pass
     vault.save_database()
 
 def __delete_data(
@@ -104,7 +147,11 @@ def main() -> None:
         vault.get_logs()
 
     except OSError:
-        pass
+        QMessageBox.critical(
+            app,
+            loc.common("error"),
+            loc.common("db_load_error")
+        )
 
 
     gui = MainWindow(vault)

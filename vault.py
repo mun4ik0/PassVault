@@ -1,6 +1,6 @@
 from logger import EventLogger
 from database import Database
-from encrypt import Encryptor, derive_key
+from encrypt import Encryptor
 from storage import Storage
 from pathlib import Path
 import json
@@ -11,7 +11,9 @@ from exceptions import (FailedWriteBytes,
                         UserNotFoundError,
                         WrongPasswordError,
                         TooManyAttemptsError,
-                        FailedDeletePrivateData)
+                        FailedDeletePrivateData,
+                        TooShortInput
+                        )
 
 _SALT_SIZE : int = 16
 _CHECK_PHRASE : str = "PassVault-check-v1"         #len = 18
@@ -35,13 +37,15 @@ class Vault:
             self,
             password : str
             ) -> None:
+        if len(password) < 8:
+            raise TooShortInput
         if self.storage.file_credentials_path.is_file():
             raise UserExistsError("User already exists")
         self.storage.make_working_dir()
         self.load_logger()
 
         salt = os.urandom(_SALT_SIZE)
-        encryptor = Encryptor(derive_key(password, salt))
+        encryptor = Encryptor(password, salt)
         token = encryptor.encrypt(_CHECK_PHRASE)
 
         try:
@@ -51,12 +55,15 @@ class Vault:
 
         encryptor.salt = salt
         self.encryptor = encryptor
+        self.load_logger()
         self.logger.log(self.encryptor.encrypt("Successfully log up").decode("utf-8"))
 
     def login(
             self,
             password : str
             ) -> None:
+        if len(password) < 8:
+            raise TooShortInput
         path = self.storage.file_credentials_path
         if not path.is_file():
             raise UserNotFoundError("User not found")
@@ -67,7 +74,9 @@ class Vault:
 
         salt = data[:_SALT_SIZE]
         token = data[_SALT_SIZE:]
-        __encryptor = Encryptor(derive_key(password, salt))
+        __encryptor = Encryptor(password, salt)
+        if self.logger is None:
+            self.load_logger()
         try:
             ok = __encryptor.decrypt(token) == _CHECK_PHRASE
         except WrongPasswordError:
@@ -87,6 +96,7 @@ class Vault:
         self._ATTEMPTS = 0
         __encryptor.salt = salt
         self.encryptor = __encryptor
+        self.load_logger()
         self.logger.log(self.encryptor.encrypt("Successfully log in").decode("utf-8"))
 
     def load_logger(self) -> None:
@@ -101,11 +111,12 @@ class Vault:
     def get_database(self) -> None:
         blob = self.storage.load_database()
         if not blob:
-            self.db.database = {}
+            self.db.data = {}
             return
         try:
-            self.db.database = json.loads(self.encryptor.decrypt(blob))
+            self.db.data = json.loads(self.encryptor.decrypt(blob))
         except (WrongPasswordError, json.JSONDecodeError) as e:
+
             raise OSError("Database is corrupted") from e
 
     def get_logs(self) -> None:
@@ -114,5 +125,5 @@ class Vault:
 
 
     def save_database(self) -> None:
-        blob = self.encryptor.encrypt(json.dumps(self.db.database, ensure_ascii=False))
+        blob = self.encryptor.encrypt(json.dumps(self.db.data, ensure_ascii=False))
         self.storage.save_database(blob)

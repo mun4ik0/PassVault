@@ -90,8 +90,8 @@ class DatabaseMenu(QWidget):
             if item.widget():
                 item.widget().deleteLater()
 
-        if self.vault.db.database:
-            for title, data in self.vault.db.database.items():
+        if self.vault.db.data:
+            for title, data in self.vault.db.data.items():
                 for username, password in data.items():
                     card = Tile(title, username, password)
                     card.link.connect(lambda t=title, u=username, p=password: self.card_selected.emit(t,u,p))

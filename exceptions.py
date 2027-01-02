@@ -39,3 +39,9 @@ class TooManyAttemptsError(Exception):
 
 class FailedDeletePrivateData(Exception):
     pass
+
+class TooShortInput(Exception):
+    pass
+
+class InvalidSalt(Exception):
+    pass

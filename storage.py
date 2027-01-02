@@ -127,6 +127,6 @@ class Storage:
         try:
             self.file_database_path.unlink(missing_ok=True)
             self.file_database_backup_path.unlink(missing_ok=True)
-        except OSError:
-           raise OSError
+        except OSError as e:
+           raise OSError from e
 

@@ -29,12 +29,6 @@ A desktop password manager featuring local vault encryption, an event log, and a
 
 ```text
 PassVault/
-├── assets/
-│   ├── AddRecordMenu.jpg
-│   ├── DatabaseMenu.jpg
-│   ├── GenerateMenu.jpg
-│   ├── LoginDialog.jpg
-│   └── LogMenu.jpg
 ├── GUI/
 │   ├── styles/
 │   │   └── style.qss
@@ -47,16 +41,21 @@ PassVault/
 │   ├── LoginDialog.py
 │   ├── LogMenu.py
 │   └── MainWindow.py
+├── tests/
+│   ├── test_database.py
+│   ├── test_encrypt.py
+│   ├── test_storage.py
+│   └── test_vault.py
 ├── utils/
+│   ├── generate.py
 │   ├── localization.py
-│   ├── qss_loader.py
-│   └── generate.py
+│   └── qss_loader.py
 ├── database.py
 ├── encrypt.py
 ├── exceptions.py
 ├── logger.py
 ├── main.pyw
-├── requirements.txt
+├── pyproject.toml
 ├── storage.py
 ├── system_strings.json
 └── vault.py
@@ -70,6 +69,7 @@ PassVault/
 * **QtAwesome**
 * **cryptography** (`Fernet`)
 * **argon2-cffi** (`Argon2id`)
+* **pytest**
 
 ## Installation & Usage
 
@@ -95,9 +95,19 @@ PassVault/
    ```bash
    python main.pyw
    ```
+## Testing
+
+Unit tests are written with `pytest` and cover the core logic (`database.py`, `encrypt.py`, `storage.py`, `vault.py`).
+
+Run the test suite:
+```bash
+pytest -v
+```
+
 
 ## Screenshots
-![Login menu](assets/LoginDialog.jpg)
+![Login menu (log in)](assets/LoginDialog_login.jpg)
+![Login menu (sign up)](assets/LoginDialog_signup.jpg)
 ![Database menu](assets/DatabaseMenu.jpg)
 ![Log menu](assets/LogMenu.jpg)
 ![Entry addition menu](assets/AddRecordMenu.jpg)

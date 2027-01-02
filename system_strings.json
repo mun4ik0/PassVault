@@ -9,15 +9,20 @@
       "username": "Логин",
       "password": "Пароль",
       "delete": "Удалить",
-      "generate": "Сгенерировать"
+      "generate": "Сгенерировать",
+      "db_load_error": "Произошла ошибка при попытке загрузки базы данных",
+      "user_is_not_found": "Пользователь не найден",
+      "failed_write_bytes": "Произошла ошибка при попытке сохранения данных"
     },
     "LoginDialog": {
       "entry_login_placeholder_text": "Введите логин...",
       "entry_password_placeholder_text": "Введите пароль...",
       "too_many_incorrect_attempts_text": "Слишком много неверных попыток",
-      "verify_btn_text": "Войти",
+      "login": "Вход",
+      "registration": "Регистрация",
       "incorrect_input_text": "Неверный пароль",
-      "minimal_len_error_text": "Длина пароля и логина должна быть не менее 8 символов"
+      "minimal_len_error_text": "Длина пароля и логина должна быть не менее 8 символов",
+      "user_is_already_exists": "Такой пользователь уже существует"
     },
     "AddRecordMenu": {
       "add_title_placeholder_text": "Введите заголовок...",
@@ -46,15 +51,20 @@
       "username": "Username",
       "password": "Password",
       "delete": "Delete",
-      "generate": "Generate"
+      "generate": "Generate",
+      "db_load_error": "An error occurred while trying to load the database",
+      "user_is_not_found": "User not found",
+      "failed_write_bytes": "An error occurred while trying to save the data"
     },
     "LoginDialog": {
       "entry_login_placeholder_text": "Enter username...",
       "entry_password_placeholder_text": "Enter password...",
       "too_many_incorrect_attempts_text": "Too many failed attempts",
-      "verify_btn_text": "Log in",
+      "login": "Log in",
+      "registration": "Sign up",
       "incorrect_input_text": "Incorrect password",
-      "minimal_len_error_text": "Username and password must be at least 8 characters long"
+      "minimal_len_error_text": "Username and password must be at least 8 characters long",
+      "user_is_already_exists": "This user already exists"
     },
     "AddRecordMenu": {
       "add_title_placeholder_text": "Enter title...",

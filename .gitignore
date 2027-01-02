@@ -7,3 +7,5 @@ test.py
 *.log
 *.data
 *.bin
+*.txt
+!requirements.txt

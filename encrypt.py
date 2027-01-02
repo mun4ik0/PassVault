@@ -3,15 +3,48 @@ from argon2.exceptions import HashingError
 from argon2.low_level import hash_secret_raw, Type
 import base64
 from cryptography.fernet import Fernet, InvalidToken
-from exceptions import WrongPasswordError,  InvalidKeyError, EmptyInput
+from exceptions import (
+                        WrongPasswordError,
+                        InvalidKeyError,
+                        EmptyInput,
+                        TooShortInput,
+                        InvalidSalt
+                        )
+
+__APP_SALT : bytes = b"PassVaultV1-salt"
 _hasher = PasswordHasher()
+
 class Encryptor:
-    def __init__(self, key : bytes):
+    def __init__(self, password: str, salt: bytes):
+        key = self._derive_key(password, salt)
         try:
             self._fernet = Fernet(key)
         except ValueError:
             raise InvalidKeyError("Invalid key")
-        self.salt = None
+
+    @staticmethod
+    def _derive_key(password: str, salt: bytes) -> bytes:
+        if not password or not salt:
+            raise EmptyInput
+        elif len(password) < 8:
+            raise TooShortInput
+        if len(salt) != 16:
+            raise InvalidSalt
+
+        try:
+            raw = hash_secret_raw(
+                secret=password.encode('utf-8'),
+                salt=salt,
+                time_cost=3,
+                memory_cost=64 * 1024,
+                parallelism=4,
+                hash_len=32,
+                type=Type.ID
+            )
+            return base64.urlsafe_b64encode(raw)
+        except HashingError:
+            raise InvalidKeyError("Invalid hash")
+
 
 
     def encrypt(self, string : str) -> bytes:
@@ -26,34 +59,14 @@ class Encryptor:
             raise WrongPasswordError("Invalid password")
 
 
-
-def derive_key(password : str,salt : bytes) -> bytes:
-    if password and len(salt) == 16:
-        try:
-            raw = hash_secret_raw(
-                secret = password.encode('utf-8'),
-                    salt = salt,
-                    time_cost=3,
-                    memory_cost=64*1024,
-                    parallelism=4,
-                    hash_len=32,
-                    type=Type.ID
-                )
-            return base64.urlsafe_b64encode(raw)
-        except HashingError:
-            raise InvalidKeyError("Invalid hash")
-    else:
-        raise InvalidKeyError("Invalid key")
-
-
-__APP_SALT : bytes = b"PassVaultV1-salt"
-
-def hash_name(value: str) -> str:
-    if not value:
-        raise EmptyInput("The input is empty")
+def hash_name(input : str) -> str:
+    if not input:
+        raise EmptyInput
+    elif len(input) < 8:
+        raise TooShortInput
     try:
         raw = hash_secret_raw(
-            secret=value.encode("utf-8"),
+            secret=input.encode("utf-8"),
             salt=__APP_SALT,
             time_cost=2,
             memory_cost=19 * 1024,

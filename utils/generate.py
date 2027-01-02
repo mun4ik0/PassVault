@@ -8,14 +8,19 @@ def generate(
              digits : bool,
              special_symbols : bool
              ) -> str:
-    pools : tuple[tuple[bool, str]] = (
+    pools : tuple[tuple[bool, str], ...] = (
         (uppercase, string.ascii_uppercase),
         (lowercase, string.ascii_lowercase),
         (digits, string.digits),
         (special_symbols, string.punctuation),
     )
-    if not any(pools):
+
+    for enabled, chars in pools:
+        if enabled:
+            break
+    else:
         return ""
+
     symbols = "".join(chars for enabled, chars in pools if enabled)
 
     return ''.join(secrets.choice(symbols) for _ in range(length))

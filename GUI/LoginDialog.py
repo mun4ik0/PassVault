@@ -3,18 +3,20 @@ from PySide6.QtWidgets import (
                                QVBoxLayout,
                                QDialog,
                                QMessageBox,
-                               QFrame
+                               QFrame,
+                               QLabel
 )
 from PySide6.QtCore import Signal, Qt
 from GUI.ActionInputField import ActionInputField
+from GUI.ClickableLabel import ClickableLabel
 from utils.localization import loc
 
 class LoginDialog(QDialog):
     registration_requested = Signal(str,str)
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("Login")
-        self.strings : dict[str,str] = loc.getitem("LoginDialog")
+        self.strings: dict[str, str] = loc.getitem("LoginDialog")
+        self.setWindowTitle(self.strings["login"])
         self.setObjectName("LoginDialog")
         self.resize(300,250)
         self.setWindowFlags(
@@ -24,6 +26,7 @@ class LoginDialog(QDialog):
             | Qt.WindowType.WindowMaximizeButtonHint
             | Qt.WindowType.WindowCloseButtonHint
         )
+        self.is_user_logining = True
         main_layout = QVBoxLayout(self)
         main_layout.addStretch()
 
@@ -43,7 +46,7 @@ class LoginDialog(QDialog):
 
 
 
-        self.sendButton = QPushButton(self.strings["verify_btn_text"])
+        self.sendButton = QPushButton(self.strings["login"])
         self.sendButton.setObjectName("SendButton")
         self.sendButton.clicked.connect(self.submit)
 
@@ -59,7 +62,10 @@ class LoginDialog(QDialog):
         main_layout.addWidget(login_frame, alignment = Qt.AlignmentFlag.AlignCenter)
         main_layout.addStretch()
 
+        self.link = ClickableLabel(self.strings["registration"])
+        self.link.clicked.connect(self.change_state)
 
+        main_layout.addWidget(self.link, alignment = Qt.AlignmentFlag.AlignCenter)
 
     def submit(self) -> None:
         password = str(self.passwordField.text()).strip()
@@ -69,7 +75,7 @@ class LoginDialog(QDialog):
             QMessageBox.warning(
                 self,
                 loc.common("error"),
-                self.strings["incomplete_input"]
+                loc.common("incomplete_input")
             )
             return
         elif len(password) < 8 or len(login) < 8:
@@ -82,3 +88,15 @@ class LoginDialog(QDialog):
         self.registration_requested.emit(login, password)
         self.passwordField.clear_text()
         self.loginField.clear_text()
+
+    def change_state(self) -> None:
+        self.is_user_logining = not self.is_user_logining
+
+        if self.is_user_logining:
+            self.setWindowTitle(self.strings["login"])
+            self.sendButton.setText(self.strings["login"])
+            self.link.setText(self.strings["registration"])
+        else:
+            self.setWindowTitle(self.strings["registration"])
+            self.sendButton.setText(self.strings["registration"])
+            self.link.setText(self.strings["login"])

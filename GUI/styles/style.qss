@@ -32,6 +32,16 @@ QLabel#CardTitle {
     font-size: 28px;
 }
 
+QLabel#ClickableLabel {
+    color: #7DA2CE;
+    background-color: transparent;
+}
+
+QLabel#ClickableLabel:hover {
+    color: #A3C1E5;
+    text-decoration: underline;
+}
+
 QLineEdit {
     background-color: #232323;
     color: beige;
